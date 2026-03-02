@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+
+  --color-primary: #0f172a; /* Dark Blue */
+  --color-accent: #b45309; /* Gold/Amber */
+  --color-accent-light: #fef3c7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+.glass-card {
+  @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-white/20 dark:border-slate-800/50 shadow-lg;
+}
+
+.btn-primary {
+  @apply bg-primary text-white px-6 py-3 rounded-lg font-medium transition-all hover:bg-slate-800 dark:hover:bg-slate-700 active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-white dark:bg-slate-900 text-primary dark:text-white border border-primary dark:border-slate-700 px-6 py-3 rounded-lg font-medium transition-all hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95;
+}
+
+.btn-accent {
+  @apply bg-accent text-white px-6 py-3 rounded-lg font-medium transition-all hover:bg-amber-700 active:scale-95;
+}
